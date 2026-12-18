@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script type='text/javascript' nonce='fcESC5xKhXreXWiQWGUOMQ==' src='https://contribution.usercontent.google.com/zWJ74yW6OIFYFNFV8ABGdWh0CNtqyJ1R-4pH-sbNRdIU6Yrd8VQM4gRVm_YitDq380ZP5Rk5wFpGn5VXgakn7__L2jDFnPndhqp7YhaPjEtLGi03bjptUDUB31U_jMMAdjNjWVmPJoLUt8zvuDpcn42BCj6yjURKulJsK2pLPKR-HawmaY-54_-bKMQtxcMuPHTWWOrc7KyBTJLBtctqqPN80tMOxGTFEzN-lTU9RFmwYbI8szCgmYXebwmTMAwuUXyH9mQHMTowav8zMktiIM1yXkpd0ckQIvn8vX2061D6QaGKCuqw8P4o9s3lWPI6yYgAD4voMwh-DMLeBpLJgphV0kXlG6raSR_ZjzSAz44mT8KlyawySxBSGtTPd0ss3CTH_EbWniTm4nHxE5IDJdl1Q4P65-1_XTyVhrWdx4OSeSSK0smhwRSHTUTMnXbUMoXzzFw42hRHT3syYtI49NWoKUHiKyQzvlgFbxvpv_HLUr7w2FdMZCYfs_xJ0J6zF-EOWzTYfSRjl1oXmNLkEqdckgQGdMFA2bNbr0BWO6qs7ES_VTbUEkZi9KIXv6q_Jwf8hf8qnBwLa9unx-Sv7ySBwqOsmfF_zZrTxbaE_fD3Q64Qk4W6ixkADjKsKIkZ4bS0Hf0G3fUIh7tRL86DvhrOs3nrKAFNCUxMByrSFuuO_SUCnTCDAfH5DCTD0H29DvaiDuhyXJPa8kIEUYHkFjO7EC65TwID3OkHFJGPjhlytv7EuqrE6MpC0lgQ'></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبار الشامل في شبكات الحاسب (100 سؤال عملي و Subnetting)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; }
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white; padding: 30px 25px; border-radius: 16px;
+            text-align: center; margin-bottom: 25px; box-shadow: 0 10px 25px rgba(30,58,138,0.15);
+        }
+        header h1 { margin: 0 0 10px; font-size: 1.8rem; }
+        header p { margin: 0; opacity: 0.9; font-size: 1rem; }
+        .stats-bar {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            background: var(--card); padding: 15px 20px; border-radius: 12px;
+            margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); position: sticky; top: 10px; z-index: 100;
+            border: 1px solid var(--border);
+        }
+        .filter-btns button {
+            padding: 8px 14px; border: 1px solid var(--border); background: #f8fafc;
+            border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--text); transition: 0.2s;
+        }
+        .filter-btns button.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .progress-text { font-weight: bold; color: var(--primary); }
+        .question-card {
+            background: var(--card); border-radius: 14px; padding: 22px; margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04); border: 1px solid var(--border);
+        }
+        .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .q-badge {
+            font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; font-weight: 600;
+            background: #e0e7ff; color: #1e40af;
+        }
+        .q-badge.subnet { background: #fef3c7; color: #92400e; }
+        .q-text { font-size: 1.08rem; font-weight: 700; margin-bottom: 15px; }
+        .code-inline {
+            direction: ltr; unicode-bidi: embed; background: #f1f5f9; padding: 2px 6px;
+            border-radius: 4px; font-family: Consolas, monospace; color: #0f172a; font-size: 0.95rem;
+        }
+        .options { display: grid; gap: 10px; }
+        .option-label {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            border: 2px solid var(--border); border-radius: 10px; cursor: pointer; transition: 0.15s;
+        }
+        .option-label:hover { background: #f8fafc; border-color: #cbd5e1; }
+        .option-label input[type="radio"] { transform: scale(1.2); accent-color: var(--primary); }
+        .option-label.correct-ans { background: var(--success-bg); border-color: var(--success); color: #14532d; font-weight: bold; }
+        .option-label.wrong-ans { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+        .explanation {
+            display: none; margin-top: 14px; padding: 12px 16px; border-radius: 10px;
+            background: #f8fafc; border-right: 4px solid var(--primary); font-size: 0.95rem; color: #334155;
+        }
+        .explanation.show { display: block; }
+        .submit-section { text-align: center; margin: 35px 0; }
+        .btn-submit {
+            background: var(--success); color: white; border: none; padding: 16px 40px;
+            font-size: 1.2rem; font-weight: bold; border-radius: 12px; cursor: pointer;
+            box-shadow: 0 6px 15px rgba(22,163,74,0.25); transition: 0.2s;
+        }
+        .btn-submit:hover { background: #15803d; transform: translateY(-2px); }
+        .btn-reset {
+            background: #475569; color: white; border: none; padding: 16px 30px;
+            font-size: 1.1rem; font-weight: bold; border-radius: 12px; cursor: pointer; margin-right: 10px;
+        }
+        #result-box {
+            display: none; background: var(--card); border-radius: 16px; padding: 30px;
+            text-align: center; margin-bottom: 25px; border: 3px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .score-big { font-size: 3rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>الاختبار الشامل في شبكات الحاسب (الامتحان العملي)</h1>
+        <p>100 سؤال مؤتمت جديد كلياً: 50 سؤالاً من الجلسات (1 إلى 6) + 50 سؤالاً من الجلسة السابعة (Subnetting)</p>
+    </header>
+
+    <div id="result-box">
+        <h2>نتيجة الاختبار النهائية</h2>
+        <div class="score-big" id="score-display">0 / 100</div>
+        <p id="score-msg" style="font-size: 1.15rem; font-weight: 600;"></p>
+        <p style="color: var(--muted);">تم تلوين الإجابات الصحيحة بالأخضر والخاطئة بالأحمر مع الشرح أسفل كل سؤال.</p>
+    </div>
+
+    <div class="stats-bar">
+        <div class="filter-btns">
+            <button class="active" onclick="filterQuestions('all', this)">الكل (100)</button>
+            <button onclick="filterQuestions('labs', this)">الجلسات 1–6 (50)</button>
+            <button onclick="filterQuestions('subnet', this)">الجلسة 7: Subnetting (50)</button>
+        </div>
+        <div class="progress-text">المُجاب عليها: <span id="answered-count">0</span> / 100</div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="submit-section">
+        <button class="btn-submit" onclick="gradeQuiz()">إنهاء الاختبار وحساب النتيجة</button>
+        <button class="btn-reset" onclick="resetQuiz()">إعادة المحاولة</button>
+    </div>
+</div>
+
+<script>
+const questions = [
+    // ================== القسم الأول: الجلسات 1 إلى 6 (50 سؤالاً) ==================
+    { section: "labs", tag: "الجلسات 1–6 | أوامر عامة", q: "أي من الأوامر التالية يُنفّذ في موجه أوامر ويندوز (CMD) لعرض العنوان الفيزيائي (MAC Address) لبطاقة الشبكة بالتفصيل؟", opts: ["ipconfig /all", "ipconfig /display", "show mac-address", "ipconfig /mac"], ans: 0, exp: "الأمر ipconfig /all يعرض كافة تفاصيل بطاقة الشبكة بما فيها العنوان الفيزيائي (Physical Address / MAC Address)." },
+    { section: "labs", tag: "الجلسات 1–6 | أوامر عامة", q: "كم عدد البتات التي يتكون منها عنوان MAC Address وكيف يُكتب؟", opts: ["32 بت بنظام عشري", "48 بت بنظام ست عشري", "64 بت بنظام ثنائي", "16 بت بنظام ست عشري"], ans: 1, exp: "عنوان MAC Address يتكون من 48 بت (6 بايت / ست ثنائيات) ويُكتب بنظام الترميز الست عشري." },
+    { section: "labs", tag: "الجلسات 1–6 | أوامر عامة", q: "في عنوان MAC Address التالي: CA-7E-28-01-7A-0D، إلى ماذا تشير الخانات الثلاث الأولى (CA-7E-28)؟", opts: ["رقم الشبكة الفرعية", "الشركة المصنعة لبطاقة الشبكة", "نوع الكابل المستخدم", "عنوان البوابة الافتراضية"], ans: 1, exp: "الثلاثيات الثلاث الأولى (OUI) مخصصة لتمييز الشركة المصنعة لبطاقة الشبكة." },
+    { section: "labs", tag: "الجلسات 1–6 | أوامر عامة", q: "أي مما يلي صحيح بخصوص عنوان IP وعنوان MAC لكرت الشبكة الواحد؟", opts: ["يمكن أن يملك أكثر من MAC ولكن IP واحد فقط", "يمكن أن يملك أكثر من IP منطقي ولكن MAC فيزيائي واحد فقط", "لا يمكن تغيير أي منهما", "كلاهما يُعطى من خادم DHCP"], ans: 1, exp: "يمكن لكرت الشبكة الواحد امتلاك أكثر من عنوان منطقي IP، لكنه لا يملك إلا عنواناً فيزيائياً (MAC) واحداً فقط." },
+    { section: "labs", tag: "الجلسات 1–6 | كابلات وبروتوكولات", q: "ما هو الموصل (Connector) المستخدم مع كابلات الشبكة المزدوجة المجدولة (UTP/STP)؟", opts: ["BNC", "RJ45", "RJ11", "SC"], ans: 1, exp: "موصل RJ45 هو الموصل القياسي لكابلات UTP/STP، بينما BNC يُستخدم مع الكابلات المحورية القديمة." },
+    { section: "labs", tag: "الجلسات 1–6 | كابلات وبروتوكولات", q: "أي بروتوكول يُعد سريعاً في الشبكات الصغيرة ولكنه غير قابل للتوجيه (Not Routable)؟", opts: ["TCP/IP", "IPX/SPX", "NETBEUI", "OSPF"], ans: 2, exp: "بروتوكول NETBEUI سريع ومناسب للشبكات الصغيرة لكنه يفتقر لطبقة الشبكة ولا يُستخدم كبروتوكول توجيه." },
+    { section: "labs", tag: "الجلسات 1–6 | إعدادات السويتش", q: "للانتقال من وضع المستخدم العادي (Switch>) إلى وضع الامتيازات (Switch#)، نستخدم التعليمة:", opts: ["configure terminal", "enable", "login", "privileged"], ans: 1, exp: "التعليمة enable تنقلك من وضع User EXEC (>) إلى وضع Privileged EXEC (#)." },
+    { section: "labs", tag: "الجلسات 1–6 | إعدادات السويتش", q: "أي تعليمة تُستخدم لتغيير اسم السويتش إلى 'Homs'؟", opts: ["Switch(config)# name Homs", "Switch# hostname Homs", "Switch(config)# hostname Homs", "Switch(config-if)# hostname Homs"], ans: 2, exp: "تغيير اسم الجهاز يتم من وضع الإعدادات العامة (config) باستخدام الأمر hostname متبوعاً بالاسم المطلوب." },
+    { section: "labs", tag: "الجلسات 1–6 | الحماية والتشفير", q: "إذا تم تفعيل كل من enable password و enable secret على السويتش، فأي كلمة مرور يعتمدها الجهاز عند تنفيذ enable؟", opts: ["enable password لأنها تُقرأ أولاً", "enable secret لأنها مشفرة وذات أولوية أعلى", "يطلب كلتا الكلمتين بالترتيب", "يرفض الدخول ويعرض خطأ"], ans: 1, exp: "أمر enable secret يُلغي تفعيل enable password تلقائياً وتكون له الأولوية في التحقق." },
+    { section: "labs", tag: "الجلسات 1–6 | الحماية والتشفير", q: "ما وظيفة التعليمة service password-encryption؟", opts: ["تشفير حركة البيانات عبر الكابل", "تشفير كافة كلمات المرور الظاهرة كنص واضح في ملف الإعدادات", "إجبار المستخدمين على تغيير كلمة المرور", "تفعيل بروتوكول SSH بدلاً من Telnet"], ans: 1, exp: "تقوم هذه التعليمة بتشفير جميع كلمات المرور الحالية والجديدة التي تظهر بصيغة نص عادي في running-config." },
+    { section: "labs", tag: "الجلسات 1–6 | الحماية والتشفير", q: "ماذا يحدث لكلمات المرور التي تم تشفيرها مسبقاً عند تنفيذ الأمر no service password-encryption؟", opts: ["يُفك تشفيرها جميعاً فوراً", "تبقى الكلمات القديمة مشفرة ولا تُشفر الكلمات الجديدة فقط", "تُحذف جميع كلمات المرور من السويتش", "يتوقف السويتش عن العمل"], ans: 1, exp: "إلغاء الخدمة يمنع تشفير كلمات المرور المستقبلية الجديدة فقط، بينما تبقى المشفرة سابقاً كما هي." },
+    { section: "labs", tag: "الجلسات 1–6 | الحماية والتشفير", q: "لتأمين الدخول المحلي المباشر عبر كابل الكونسول الأزرق بكلمة المرور 'net2026'، ما التسلسل الصحيح؟", opts: ["line console 0 -> password net2026 -> login", "line vty 0 4 -> password net2026 -> login", "line aux 0 -> secret net2026 -> enable", "interface console 0 -> password net2026"], ans: 0, exp: "منفذ الكونسول يُعد عبر line console 0 ثم تعيين password ثم أمر login لتفعيل المطالبة بها." },
+    { section: "labs", tag: "الجلسات 1–6 | الحماية والتشفير", q: "عند إعداد line vty 0 4 ووضع password cisco دون كتابة الأمر login، ماذا سيحدث عند محاولة الاتصال عبر Telnet؟", opts: ["سيدخل المستخدم مباشرة دون طلب كلمة مرور", "سيرفض السويتش الاتصال أو لا يُفعّل التحقق من كلمة المرور", "سيطلب كلمة مرور الكونسول بدلاً منها", "سيعمل الأمر enable secret بدلاً منها"], ans: 1, exp: "أمر login ضروري لفرض التحقق من كلمة المرور عند فتح الجلسة." },
+    { section: "labs", tag: "الجلسات 1–6 | الحماية والتشفير", q: "ما الفرق بين line vty 0 4 و line vty 0 15 على السويتش؟", opts: ["الأول لـ SSH والثاني لـ Telnet", "الأول يسمح بـ 5 جلسات متزامنة والثاني بـ 16 جلسة متزامنة", "الأول يسمح بـ 4 جلسات والثاني بـ 15 جلسة", "لا يوجد فرق عملي بينهما"], ans: 1, exp: "الأرقام من 0 إلى 4 تعني 5 جلسات، ومن 0 إلى 15 تعني 16 جلسة اتصال طرفي عن بُعد." },
+    { section: "labs", tag: "الجلسات 1–6 | إدارة السويتش", q: "لماذا نُعطي عنوان IP لواجهة interface vlan 1 على السويتش؟", opts: ["لتمكين السويتش من توجيه الحزم بين الشبكات", "لتمكين إدارة السويتش عن بُعد عبر بروتوكول Telnet", "لزيادة سرعة منافذ FastEthernet", "لتفعيل خاصية DHCP Server"], ans: 1, exp: "السويتش يعمل في الطبقة الثانية، وإعطاء IP لواجهة الإدارة الافتراضية (SVI - vlan 1) يسمح بالوصول إليه وإدارته عبر Telnet." },
+    { section: "labs", tag: "الجلسات 1–6 | الحفظ والعرض", q: "أي تعليمة تُستخدم لحفظ الإعدادات الحالية من الذاكرة المؤقتة (RAM) إلى الذاكرة الدائمة (NVRAM)؟", opts: ["copy startup-config running-config", "copy running-config startup-config", "save config", "reload"], ans: 1, exp: "الإعدادات النشطة توجد في running-config (RAM) وتُنسخ إلى startup-config (NVRAM) كي لا تضيع عند إعادة التشغيل." },
+    { section: "labs", tag: "الجلسات 1–6 | الحفظ والعرض", q: "إذا أخطأت في إعداداتك ولم تحفظها بعد، وتريد العودة إلى الإعدادات المحفوظة في NVRAM دون إعادة تشغيل الجهاز، تستخدم:", opts: ["copy running-config startup-config", "copy startup-config running-config", "show running-config", "erase startup-config"], ans: 1, exp: "النسخ من startup-config إلى running-config يستعيد الإعدادات المحفوظة إلى الذاكرة المؤقتة فوراً." },
+    { section: "labs", tag: "الجلسات 1–6 | الحفظ والعرض", q: "في ناتج الأمر show interfaces gigabitEthernet 1/1، إذا ظهرت العبارة (Full-duplex, 1000Mb/s)، فهذا يعني:", opts: ["الإرسال والاستقبال بالتناوب وبسرعة 100 ميغا", "الإرسال والاستقبال في آنٍ واحد وبسرعة 1 جيجابت/ثانية", "المنفذ معطل برمجياً", "المنفذ يعمل في وضع Trunk"], ans: 1, exp: "Full-duplex تعني الإرسال والاستقبال في نفس الوقت، و1000Mb/s تعني سرعة 1 Gbps." },
+    { section: "labs", tag: "الجلسات 1–6 | الحفظ والعرض", q: "لإعادة تشغيل السويتش أو الراوتر بعد حفظ الإعدادات، نستخدم الأمر:", opts: ["restart", "reboot", "reload", "reset"], ans: 2, exp: "في نظام Cisco IOS، التعليمة الصحيحة لإعادة تشغيل الجهاز هي reload من وضع الامتيازات." },
+    { section: "labs", tag: "الجلسات 1–6 | الحفظ والعرض", q: "ما الأمر الذي يُنفذ من جهاز PC1 (في بيئة LAB 1) للاتصال بالسويتش ذي العنوان 192.168.1.2 عن بُعد؟", opts: ["ping 192.168.1.2", "telnet 192.168.1.2", "connect 192.168.1.2", "ipconfig 192.168.1.2"], ans: 1, exp: "الأمر telnet [IP] يفتح جلسة إدارة طرفية عن بُعد مع السويتش." },
+    { section: "labs", tag: "الجلسات 1–6 | الراوتر و DHCP", q: "ما الحالة الافتراضية لمنافذ الراوتر (مثل fa0/0) عند تشغيله لأول مرة؟", opts: ["مفعلة وتعمل تلقائياً (Up/Up)", "مطفأة برمجياً (Administratively Down) وتحتاج لأمر no shutdown", "تعمل في وضع Trunk", "تأخذ IP من خادم DHCP تلقائياً"], ans: 1, exp: "منافذ الراوتر تكون مغلقة افتراضياً ويجب الدخول إليها وتنفيذ no shutdown لتشغيلها." },
+    { section: "labs", tag: "الجلسات 1–6 | الراوتر و DHCP", q: "لماذا لا تستطيع أجهزة الشبكة الحصول على عنوان IP من خادم DHCP موجود في شبكة أخرى يفصل بينها راوتر؟", opts: ["لأن الراوتر يحجب رسائل البث (Broadcast) مثل DHCP Discover", "لأن السويتش لا يمرر حزم DHCP", "لأن DHCP يعمل فقط على Class C", "لأن كابل Console غير متصل"], ans: 0, exp: "الراوترات لا تمرر رسائل البث (Broadcast) بين الشبكات، لذلك تُحجب رسائل DHCP Discover ما لم نستخدم Relay Agent." },
+    { section: "labs", tag: "الجلسات 1–6 | الراوتر و DHCP", q: "أين يُوضع الأمر ip helper-address [DHCP-Server-IP] على الراوتر؟", opts: ["في وضع الإعدادات العامة (config)", "على منفذ الراوتر المتصل بشبكة خادم DHCP", "على منفذ الراوتر المواجه لشبكة العملاء (الأجهزة التي تطلب IP)", "على السويتش داخل VLAN 1"], ans: 2, exp: "يُوضع الأمر على الواجهة (Interface) التي تستقبل طلبات البث DHCP Discover من الأجهزة العملاء." },
+    { section: "labs", tag: "الجلسات 1–6 | الراوتر و DHCP", q: "في إعدادات DHCP Server، ما وظيفة الحقل Default Gateway؟", opts: ["عنوان السويتش الداخلي", "عنوان منفذ الراوتر المتصل بتلك الشبكة", "أول عنوان يُعطى للأجهزة", "عنوان خادم DNS"], ans: 1, exp: "البوابة الافتراضية (Default Gateway) هي عنوان منفذ الراوتر الذي يربط الشبكة المحلية بالشبكات الأخرى." },
+    { section: "labs", tag: "الجلسات 1–6 | الراوتر و DHCP", q: "أي من الأوامر التالية يُعد صحيحاً لضبط منفذ الراوتر fa0/1 وتفعيل ترحيل DHCP إلى الخادم 172.17.2.2؟", opts: ["Router(config-if)# ip helper-address 172.17.2.2", "Router(config)# ip helper 172.17.2.2", "Router(config-if)# dhcp relay 172.17.2.2", "Router(config-if)# ip address helper 172.17.2.2"], ans: 0, exp: "الصيغة الصحيحة في سيسكو هي ip helper-address متبوعة بعنوان خادم DHCP داخل وضع الواجهة." },
+    { section: "labs", tag: "الجلسات 1–6 | الراوتر و DHCP", q: "إذا كان خادم DHCP في الشبكة 172.17.0.0/16 وعنوانه 172.17.2.2، ومنفذ الراوتر fa0/0 متصل به، ومنفذ fa0/1 متصل بشبكة العملاء 172.16.0.0/16، فأين نكتب ip helper-address 172.17.2.2؟", opts: ["تحت interface fa0/0", "تحت interface fa0/1", "تحت interface vlan 1", "في وضع Privileged EXEC"], ans: 1, exp: "نكتبه تحت المنفذ fa0/1 لأنه المنفذ المواجه لشبكة العملاء التي تصدر منها طلبات DHCP Discover." },
+    { section: "labs", tag: "الجلسات 1–6 | VLAN", q: "ماذا يكون الاسم الافتراضي لـ VLAN رقم 5 إذا لم نقم بتسميتها باستخدام أمر name؟", opts: ["VLAN5", "VLAN0005", "Default5", "Sales5"], ans: 1, exp: "تكون التسمية الافتراضية بالصيغة VLANZZZZ أي أربع خانات رقمية (VLAN0005)." },
+    { section: "labs", tag: "الجلسات 1–6 | VLAN", q: "لإنشاء VLAN رقم 20 وتسميتها 'Engineering'، ما الأمران الصحيحان؟", opts: ["vlan 20 ثم name Engineering", "interface vlan 20 ثم description Engineering", "switchport vlan 20 ثم name Engineering", "vlan Engineering 20"], ans: 0, exp: "يتم إنشاء الـ VLAN بالأمر vlan [id] ثم الدخول لوضعها وتسميتها بالأمر name." },
+    { section: "labs", tag: "الجلسات 1–6 | VLAN", q: "أي أمر يُستخدم لتحديد المنافذ من fa0/5 إلى fa0/10 دفعة واحدة لربطها بـ VLAN معينة؟", opts: ["interface fastethernet 0/5 - 10", "interface range fastethernet 0/5 - 10", "interfaces 0/5 to 0/10", "select ports fa0/5-10"], ans: 1, exp: "الكلمة المفتاحية range تتيح تعديل مجموعة منافذ متتالية معاً." },
+    { section: "labs", tag: "الجلسات 1–6 | VLAN", q: "ما هو الغرض من كتابة الأمر switchport mode access قبل switchport access vlan 2؟", opts: ["لتفعيل التوجيه بين الـ VLANs", "لتثبيت المنفذ على وضع الوصول ومنع التفاوض الديناميكي للتحول إلى Trunk", "لإضافة ترويسة 4 بايت للإطار", "للسماح بمرور عدة VLANs على نفس المنفذ"], ans: 1, exp: "أمر switchport mode access يمنع المنفذ من التفاوض ديناميكياً ليعمل كـ Trunk." },
+    { section: "labs", tag: "الجلسات 1–6 | VLAN", q: "كم VLAN يمكن أن ينتمي إليها المنفذ الذي يعمل في وضع Access Mode؟", opts: ["VLAN واحدة فقط", "اثنتان (واحدة للبيانات وواحدة للـ Trunk)", "حتى 1005 VLANs", "4094 VLAN"], ans: 0, exp: "منفذ Access ينتمي إلى VLAN واحدة فقط." },
+    { section: "labs", tag: "الجلسات 1–6 | VLAN", q: "ما هو الأمر المستخدم لعرض جدول يلخص جميع الـ VLANs المنشأة والمنافذ التابعة لكل منها؟", opts: ["show interfaces switchport", "show vlan brief", "show running-config vlan", "show trunk status"], ans: 1, exp: "الأمر show vlan brief يعرض قائمة مختصرة بكل VLAN وحالتها ومنافذها." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "ما وظيفة وصلة Trunk Link بين سويتشين؟", opts: ["زيادة عرض النطاق الترددي فقط", "تمرير إطارات عدة VLANs عبر وصلة فيزيائية واحدة باستخدام VLAN Tagging", "ربط جهاز حاسوب واحد بالسويتش", "منع مرور بيانات VLAN 1"], ans: 1, exp: "وصلة Trunk تنقل حركة عدة VLANs معاً بفضل إضافة وسم تعريفي (Tag) لكل إطار." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "هل تنتمي وصلة Trunk Link إلى VLAN محددة؟", opts: ["نعم، تنتمي إلى VLAN 2", "لا، وصلة Trunk لا تنتمي لـ VLAN محددة بل هي ممر لعدة VLANs", "نعم، تنتمي إلى VLAN 1005", "تنتمي لآخر VLAN تم إنشاؤها"], ans: 1, exp: "من الملاحظات الأساسية أن وصلة Trunk لا تنتمي إلى VLAN بعينها." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "كم يبلغ حجم الترويسة (Header) التي يضيفها بروتوكول IEEE 802.1Q إلى إطار الإيثرنت؟", opts: ["2 بايت", "4 بايت", "12 بايت", "26 بايت"], ans: 1, exp: "بروتوكول 802.1Q القياسي يضيف حقلاً بحجم 4 بايت، بينما ISL يضيف ترويسة 26 بايت." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "كم يبلغ حجم الترويسة التي يضيفها بروتوكول Cisco ISL إلى إطار الإيثرنت؟", opts: ["4 بايت", "12 بايت", "26 بايت", "32 بايت"], ans: 2, exp: "بروتوكول ISL الخاص بسيسكو يضيف ترويسة بحجم 26 بايت." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "أي بروتوكول Trunking يدعم مفهوم Native VLAN؟", opts: ["ISL فقط", "IEEE 802.1Q فقط", "كلا البروتوكولين", "لا أحد منهما"], ans: 1, exp: "ميزة Native VLAN (افتراضياً VLAN 1 بدون إضافة Tag) موجودة في 802.1Q وغير موجودة في ISL." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "ما هي الـ Native VLAN الافتراضية في بروتوكول 802.1Q، وماذا يحدث لإطاراتها؟", opts: ["VLAN 0 وتُحذف إطاراتها", "VLAN 1 ولا يضيف لها 802.1Q ترويسة/وسماً (Untagged)", "VLAN 2 وتُشفر إطاراتها", "VLAN 4095 وتُرسل كبث عام"], ans: 1, exp: "الافتراضية هي VLAN 1، ولا يضيف 802.1Q وسم Tag لإطاراتها عند عبورها وصلة Trunk." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "كم عدد البتات المخصصة لحقل VLAN ID في كل من ISL و 802.1Q؟", opts: ["8 بت", "10 بت", "12 بت", "16 بت"], ans: 2, exp: "يستخدم البروتوكولان 12 بت مما يعطي 2^12 = 4096 رقماً (من 0 إلى 4095)." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "ما هو المدى الطبيعي (Normal Range) لمعرفات VLANs؟", opts: ["1 إلى 255", "1 إلى 1005", "1006 إلى 4094", "0 إلى 4095"], ans: 1, exp: "المعرفات من 1 إلى 1005 تُعد Normal Range، والأعلى من 1005 تُعد Extended Range." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "ما القيمتان المحجوزتان اللتان لا يمكن استخدامهما لترقيم VLAN؟", opts: ["1 و 1005", "0 و 4095", "1 و 4094", "0 و 1000"], ans: 1, exp: "القيمتان 0 و 4095 محجوزتان في كلا البروتوكولين." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "أي شرط يجب تحققه على طرفي وصلة Trunk بين سويتشين كي تعمل بشكل صحيح؟", opts: ["تطابق اسم السويتشين", "تطابق نوع التغليف (Encapsulation) مثل dot1q أو isl في الطرفين", "تطابق عنوان IP للطرفين", "استخدام نفس أرقام المنافذ (مثل gi1/1 مع gi1/1)"], ans: 1, exp: "يجب أن يكون نوع التغليف (Tagging / Encapsulation) متطابقاً على كلا طرفي الوصلة." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "لتحويل المنفذ gigabitEthernet 1/2 إلى وضع Trunk بتغليف قياسي، نكتب:", opts: ["switchport trunk encapsulation isl ثم switchport mode trunk", "switchport trunk encapsulation dot1q ثم switchport mode trunk", "switchport access vlan trunk", "switchport mode dot1q"], ans: 1, exp: "التغليف القياسي هو dot1q (802.1Q) ويُكتب معه switchport mode trunk." },
+    { section: "labs", tag: "الجلسات 1–6 | Trunking", q: "أي أمر يُستخدم لعرض حالة المنفذ gigabitEthernet 1/1 من ناحية وضع Access/Trunk ونوع التغليف؟", opts: ["show vlan brief", "show interfaces gigabitEthernet 1/1 switchport", "show running-config interfaces", "show ip interface brief"], ans: 1, exp: "الأمر show interfaces [port] switchport يعرض الحالة الإدارية والتشغيلية والتغليف والـ Native VLAN للمنفذ." },
+    { section: "labs", tag: "الجلسات 1–6 | أوامر عامة", q: "ما هو الاختصار المرادف للأمر copy running-config startup-config؟", opts: ["save", "wr", "cp", "st"], ans: 1, exp: "الأمر wr (اختصار write) يؤدي نفس مهمة نسخ running-config إلى startup-config." },
+    { section: "labs", tag: "الجلسات 1–6 | الحماية", q: "إذا أردت التأكد من أن كلمة المرور الخاصة بـ enable secret مشفرة في ملف الإعدادات، أي أمر تستخدم؟", opts: ["show passwords", "show running-config", "show encryption", "show vlan brief"], ans: 1, exp: "الأمر show running-config يعرض كافة الإعدادات الحالية بما فيها كلمات المرور المشفرة." },
+    { section: "labs", tag: "الجلسات 1–6 | الشبكات", q: "كم يبلغ عدد الأجهزة الصالحة في شبكة من الصنف Class C الافتراضي (/24)؟", opts: ["256", "254", "255", "252"], ans: 1, exp: "في Class C لدينا 8 بتات للمضيف، لذا 2^8 - 2 = 254 جهازاً صالحاً." },
+    { section: "labs", tag: "الجلسات 1–6 | الشبكات", q: "أي من العناوين التالية ينتمي إلى الصنف Class B؟", opts: ["126.15.20.1", "172.16.45.2", "192.168.1.10", "224.0.0.5"], ans: 1, exp: "مدى Class B في الخانة الأولى هو من 128 إلى 191." },
+    { section: "labs", tag: "الجلسات 1–6 | الشبكات", q: "عند إجراء اختبار الاتصال بين PC1 و PC2، ما البروتوكول/الأداة المستخدمة في موجه الأوامر؟", opts: ["telnet", "ping", "ipconfig", "show"], ans: 1, exp: "أمر ping يُستخدم لاختبار إمكانية الوصول (Connectivity Test) بين جهازين." },
+    { section: "labs", tag: "الجلسات 1–6 | الشبكات", q: "في أي وضع من أوضاع Cisco IOS يظهر المحث بالشكل Switch(config-if)#؟", opts: ["وضع المستخدم", "وضع الإعدادات العامة", "وضع إعداد المنفذ/الواجهة", "وضع إعداد VLAN"], ans: 2, exp: "المحث (config-if)# يعني أنك داخل وضع إعداد واجهة أو منفذ محدد." },
+
+    // ================== القسم الثاني: الجلسة السابعة Subnetting (50 سؤالاً) ==================
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو قناع الشبكة العشري المكافئ للبادئة /26؟", opts: ["255.255.255.128", "255.255.255.192", "255.255.255.224", "255.255.255.240"], ans: 1, exp: "/26 تعني بتين إضافيين في البايت الرابع: 128 + 64 = 192." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو قناع الشبكة العشري المكافئ للبادئة /27؟", opts: ["255.255.255.192", "255.255.255.224", "255.255.255.240", "255.255.255.248"], ans: 1, exp: "/27 تعني 3 بتات في البايت الرابع: 128 + 64 + 32 = 224." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو قناع الشبكة العشري المكافئ للبادئة /28؟", opts: ["255.255.255.224", "255.255.255.240", "255.255.255.248", "255.255.255.252"], ans: 1, exp: "/28 تعني 4 بتات في البايت الرابع: 256 - 16 = 240." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو قناع الشبكة العشري المكافئ للبادئة /29؟", opts: ["255.255.255.240", "255.255.255.248", "255.255.255.252", "255.255.255.224"], ans: 1, exp: "/29 تعني 3 بتات فقط للمضيف، لذا حجم الكتلة 8 والقناع 256 - 8 = 248." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو قناع الشبكة العشري المكافئ للبادئة /30 (المُستخدمة غالباً لوصلات الراوترات)؟", opts: ["255.255.255.248", "255.255.255.252", "255.255.255.254", "255.255.255.240"], ans: 1, exp: "/30 تعني بتين للمضيف (4 عناوين، منها عنوانان صالحان)، والقناع 256 - 4 = 252." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو قناع الشبكة العشري المكافئ للبادئة /25؟", opts: ["255.255.255.128", "255.255.255.192", "255.255.255.0", "255.255.128.0"], ans: 0, exp: "/25 تعني بت واحد في البايت الرابع وقيمته 128." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "كم يبلغ حجم الكتلة (Block Size / الخطوة) للقناع 255.255.255.224؟", opts: ["16", "32", "64", "8"], ans: 1, exp: "الخطوة = 256 - 224 = 32." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "كم يبلغ حجم الكتلة (الخطوة) للقناع 255.255.192.0 وفي أي بايت تتغير؟", opts: ["64 في البايت الثالث", "64 في البايت الرابع", "32 في البايت الثالث", "128 في البايت الثاني"], ans: 0, exp: "البايت المعدل هو الثالث وقيمته 192، لذا الخطوة 256 - 192 = 64 في البايت الثالث." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "كم عدد الأجهزة الصالحة للاستخدام في شبكة فرعية بقناع /26؟", opts: ["64", "62", "30", "126"], ans: 1, exp: "عدد بتات المضيف h = 32 - 26 = 6، إذن 2^6 - 2 = 62 جهازاً." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "كم عدد الأجهزة الصالحة للاستخدام في شبكة فرعية بقناع /27؟", opts: ["32", "30", "62", "14"], ans: 1, exp: "h = 32 - 27 = 5، إذن 2^5 - 2 = 30 جهازاً." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "كم عدد الأجهزة الصالحة للاستخدام في شبكة فرعية بقناع /28؟", opts: ["16", "14", "12", "30"], ans: 1, exp: "h = 32 - 28 = 4، إذن 2^4 - 2 = 14 جهازاً." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "كم عدد الأجهزة الصالحة للاستخدام في شبكة فرعية بقناع /29؟", opts: ["8", "6", "14", "2"], ans: 1, exp: "h = 32 - 29 = 3، إذن 2^3 - 2 = 6 أجهزة." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "كم عدد الأجهزة الصالحة للاستخدام في شبكة فرعية بقناع /30؟", opts: ["4", "2", "6", "1"], ans: 1, exp: "h = 32 - 30 = 2، إذن 2^2 - 2 = 2 جهازين فقط." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "كم عدد الأجهزة الصالحة للاستخدام في شبكة فرعية بقناع /25؟", opts: ["128", "126", "62", "254"], ans: 1, exp: "h = 32 - 25 = 7، إذن 2^7 - 2 = 126 جهازاً." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان الشبكة (Network ID) للعنوان 192.168.10.75/26؟", opts: ["192.168.10.0", "192.168.10.64", "192.168.10.128", "192.168.10.65"], ans: 1, exp: "خطوة /26 هي 64 (0، 64، 128...). الرقم 75 يقع بين 64 و 128، لذا الشبكة هي 192.168.10.64." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان البث (Broadcast) للعنوان 192.168.10.75/26؟", opts: ["192.168.10.126", "192.168.10.127", "192.168.10.128", "192.168.10.63"], ans: 1, exp: "الشبكة التالية هي 128، لذا البرودكاست للشبكة الحالية هو 128 - 1 = 127." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو أول عنوان صالح (First IP) في الشبكة التي ينتمي لها 192.168.10.75/26؟", opts: ["192.168.10.64", "192.168.10.65", "192.168.10.66", "192.168.10.1"], ans: 1, exp: "Network ID هو 64، لذا أول عنوان صالح هو 64 + 1 = 65." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو آخر عنوان صالح (Last IP) في الشبكة التي ينتمي لها 192.168.10.75/26؟", opts: ["192.168.10.125", "192.168.10.126", "192.168.10.127", "192.168.10.128"], ans: 1, exp: "Broadcast هو 127، لذا آخر عنوان صالح هو 127 - 1 = 126." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان الشبكة (Network ID) للعنوان 192.168.5.140/27؟", opts: ["192.168.5.96", "192.168.5.128", "192.168.5.160", "192.168.5.64"], ans: 1, exp: "خطوة /27 هي 32 (0، 32، 64، 96، 128، 160). الرقم 140 يقع في الكتلة التي تبدأ بـ 128." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان البث (Broadcast) للعنوان 192.168.5.140/27؟", opts: ["192.168.5.158", "192.168.5.159", "192.168.5.160", "192.168.5.191"], ans: 1, exp: "الكتلة التالية تبدأ بـ 160، لذا البرودكاست هو 160 - 1 = 159." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان الشبكة (Network ID) للعنوان 192.168.20.50/28؟", opts: ["192.168.20.32", "192.168.20.48", "192.168.20.64", "192.168.20.40"], ans: 1, exp: "خطوة /28 هي 16 (0، 16، 32، 48، 64). الرقم 50 يقع في الكتلة 48." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو آخر عنوان صالح (Last IP) للعنوان 192.168.20.50/28؟", opts: ["192.168.20.62", "192.168.20.63", "192.168.20.64", "192.168.20.61"], ans: 0, exp: "الشبكة 48 والبرودكاست 63 (64 - 1)، لذا آخر IP صالح هو 62." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان الشبكة (Network ID) للعنوان 10.1.1.19/29؟", opts: ["10.1.1.8", "10.1.1.16", "10.1.1.24", "10.1.1.18"], ans: 1, exp: "خطوة /29 هي 8 (0، 8، 16، 24). الرقم 19 يقع في الكتلة 16." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان البث (Broadcast) للعنوان 10.1.1.19/29؟", opts: ["10.1.1.22", "10.1.1.23", "10.1.1.24", "10.1.1.31"], ans: 1, exp: "الشبكة تبدأ بـ 16 والتالية بـ 24، لذا البرودكاست هو 23." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان الشبكة (Network ID) للعنوان 172.16.40.10/30؟", opts: ["172.16.40.4", "172.16.40.8", "172.16.40.12", "172.16.40.9"], ans: 1, exp: "خطوة /30 هي 4 (0، 4، 8، 12). الرقم 10 يقع في الكتلة 8." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هما العنوانان الصالحان في الشبكة 172.16.40.8/30؟", opts: [".8 و .9", ".9 و .10", ".10 و .11", ".9 و .11"], ans: 1, exp: "Network ID هو .8 والبرودكاست .11، لذا العنوانان الصالحان هما .9 و .10." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان الشبكة للعنوان 192.168.100.200/25؟", opts: ["192.168.100.0", "192.168.100.128", "192.168.100.192", "192.168.100.129"], ans: 1, exp: "خطوة /25 هي 128 (0 و 128). الرقم 200 يقع في النصف الثاني الذي يبدأ بـ 128." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان البث للعنوان 192.168.100.200/25؟", opts: ["192.168.100.254", "192.168.100.255", "192.168.100.127", "192.168.100.223"], ans: 1, exp: "الكتلة من 128 إلى 255، لذا البرودكاست هو 255." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان الشبكة للعنوان 180.45.34.56 بقناع 255.255.240.0؟", opts: ["180.45.0.0", "180.45.32.0", "180.45.48.0", "180.45.34.0"], ans: 1, exp: "خطوة البايت الثالث هي 256 - 240 = 16 (0، 16، 32، 48). الرقم 34 يقع في الكتلة 32." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان البث للشبكة 180.45.32.0/20 (قناع 255.255.240.0)؟", opts: ["180.45.47.255", "180.45.48.255", "180.45.32.255", "180.45.63.255"], ans: 0, exp: "الشبكة التالية هي 180.45.48.0، لذا البرودكاست للكتلة الحالية هو 180.45.47.255." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "كم عدد الأجهزة الصالحة في شبكة Class B بقناع /20؟", opts: ["4094", "4096", "2046", "8190"], ans: 0, exp: "h = 32 - 20 = 12 بت للمضيف، إذن 2^12 - 2 = 4096 - 2 = 4094." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "كم عدد الأجهزة الصالحة في شبكة بقناع /22؟", opts: ["1022", "1024", "510", "2046"], ans: 0, exp: "h = 32 - 22 = 10 بتات للمضيف، إذن 2^10 - 2 = 1022." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "كم عدد الأجهزة الصالحة في شبكة بقناع /23؟", opts: ["510", "512", "254", "1022"], ans: 0, exp: "h = 32 - 23 = 9 بتات، إذن 2^9 - 2 = 510." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "إذا أردنا تقسيم شبكة Class C (/24) إلى 4 شبكات فرعية متساوية، ما البادئة الجديدة؟", opts: ["/25", "/26", "/27", "/28"], ans: 1, exp: "نحتاج 2 بت إضافية (2^2 = 4 شبكات)، لذا 24 + 2 = /26." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "إذا أردنا تقسيم شبكة /24 إلى 8 شبكات فرعية متساوية، ما القناع الجديد؟", opts: ["255.255.255.192", "255.255.255.224", "255.255.255.240", "255.255.255.128"], ans: 1, exp: "8 شبكات تتطلب 3 بتات إضافية (2^3 = 8)، إذن /27 وهي 255.255.255.224." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "تحتاج إلى شبكة فرعية تتسع لـ 50 جهازاً كحد أدنى، ما هو أفضل قناع (أقل هدر للعناوين)؟", opts: ["/25", "/26", "/27", "/28"], ans: 1, exp: "/26 تعطي 62 جهازاً صالحاً وهي أقل هدر يغطي 50 جهازاً (بينما /27 تعطي 30 فقط)." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "تحتاج إلى شبكة فرعية تتسع لـ 25 جهازاً، ما هو أفضل قناع؟", opts: ["/26", "/27", "/28", "/29"], ans: 1, exp: "/27 تعطي 30 جهازاً صالحاً وهي الأنسب لـ 25 جهازاً." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "تحتاج إلى شبكة فرعية تتسع لـ 12 جهازاً، ما هو أفضل قناع؟", opts: ["/27", "/28", "/29", "/30"], ans: 1, exp: "/28 تعطي 14 جهازاً صالحاً وهي الأنسب لـ 12 جهازاً." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "تحتاج إلى شبكة فرعية تتسع لـ 100 جهاز، ما هو أفضل قناع؟", opts: ["/24", "/25", "/26", "/27"], ans: 1, exp: "/25 تعطي 126 جهازاً صالحاً وهي الأنسب لـ 100 جهاز." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "هل يُعتبر العنوان 192.168.1.64/26 صالحاً لإعطائه لجهاز حاسوب (Host)؟", opts: ["نعم، هو أول عنوان صالح", "لا، لأنه عنوان شبكة (Network ID)", "لا، لأنه عنوان بث (Broadcast)", "نعم، هو آخر عنوان صالح"], ans: 1, exp: "الرقم 64 من مضاعفات خطوة /26 (64)، فهو عنوان شبكة Network ID ولا يُعطى لجهاز." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "هل يُعتبر العنوان 192.168.1.127/26 صالحاً لإعطائه لجهاز حاسوب؟", opts: ["نعم", "لا، لأنه عنوان بث (Broadcast)", "لا، لأنه Network ID", "نعم ولكن فقط للراوتر"], ans: 1, exp: "الرقم 127 يسبق الشبكة التالية 128 مباشرة، فهو Broadcast Address." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "هل يُعتبر العنوان 192.168.1.31/27 صالحاً لإعطائه لجهاز حاسوب؟", opts: ["نعم", "لا، لأنه عنوان بث (Broadcast) للكتلة 0-31", "لا، لأنه Network ID", "نعم وهو آخر IP صالح"], ans: 1, exp: "في /27 الخطوة 32، إذن الكتلة الأولى من 0 إلى 31، والـ 31 هو Broadcast." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان الشبكة للعنوان 19.30.84.5 بقناع 255.255.192.0 (مثال المحاضرة السابعة)؟", opts: ["19.30.0.0", "19.30.64.0", "19.30.128.0", "19.30.84.0"], ans: 1, exp: "خطوة البايت الثالث 256 - 192 = 64 (0، 64، 128). الرقم 84 يقع بين 64 و 128، لذا الشبكة 19.30.64.0." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو ناتج العملية المنطقية AND بين البايت العشري 84 والقناع 192؟", opts: ["0", "64", "84", "128"], ans: 1, exp: "84 = 01010100 و 192 = 11000000، وناتج AND هو 01000000 = 64." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو عنوان البث للشبكة 191.168.32.0/19 (قناع 255.255.224.0)؟", opts: ["191.168.63.255", "191.168.64.255", "191.168.32.255", "191.168.95.255"], ans: 0, exp: "خطوة البايت الثالث 256 - 224 = 32، فالشبكة التالية 64.0، والبرودكاست 63.255." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو آخر عنوان صالح في الشبكة 191.168.64.0/19؟", opts: ["191.168.95.254", "191.168.95.255", "191.168.96.254", "191.168.94.254"], ans: 0, exp: "الكتلة من 64.0 إلى 95.255، لذا آخر IP صالح هو 191.168.95.254." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "في أي حالة نستخدم /30 بدلاً من /24؟", opts: ["عند وجود أكثر من 100 حاسوب", "في وصلات نقطة-إلى-نقطة (Point-to-Point) بين راوترين", "في شبكات الواي فاي العامة", "عند استخدام ISL"], ans: 1, exp: "/30 توفر عنوانين صالحين فقط، وهي مثالية للوصلات المباشرة بين راوترين لتجنب هدر العناوين." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "إذا كان قناع الشبكة 255.255.255.248، فكم عدد الشبكات الفرعية التي نحصل عليها عند تقسيم Class C؟", opts: ["8", "16", "32", "64"], ans: 2, exp: "248 تعني /29 أي استعرنا 5 بتات من البايت الرابع: 2^5 = 32 شبكة فرعية." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو إجمالي عدد العناوين (بما فيها الشبكة والبرودكاست) في الكتلة /28؟", opts: ["14", "16", "32", "8"], ans: 1, exp: "h = 32 - 28 = 4، إذن إجمالي العناوين 2^4 = 16 عنواناً (14 صالحة + 2 محجوزان)." },
+    { section: "subnet", tag: "الجلسة 7 | Subnetting", q: "ما هو إجمالي عدد العناوين (بما فيها الشبكة والبرودكاست) في الكتلة /26؟", opts: ["62", "64", "32", "128"], ans: 1, exp: "h = 32 - 26 = 6، إذن إجمالي العناوين 2^6 = 64 عنواناً." }
+];
+
+let currentFilter = 'all';
+
+function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = '';
+    questions.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.dataset.section = item.section;
+        card.id = `q-card-${index}`;
+
+        const badgeClass = item.section === 'subnet' ? 'q-badge subnet' : 'q-badge';
+        let optsHTML = '';
+        item.opts.forEach((opt, oIdx) => {
+            optsHTML += `
+                <label class="option-label" id="lbl-${index}-${oIdx}">
+                    <input type="radio" name="q${index}" value="${oIdx}" onchange="updateProgress()">
+                    <span>${opt}</span>
+                </label>
+            `;
+        });
+
+        card.innerHTML = `
+            <div class="q-header">
+                <span style="font-weight:800; color:var(--primary);">السؤال ${index + 1}</span>
+                <span class="${badgeClass}">${item.tag}</span>
+            </div>
+            <div class="q-text">${item.q}</div>
+            <div class="options">${optsHTML}</div>
+            <div class="explanation" id="exp-${index}"><strong>الشرح:</strong> ${item.exp}</div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function updateProgress() {
+    let answered = 0;
+    for (let i = 0; i < questions.length; i++) {
+        if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+    }
+    document.getElementById('answered-count').textContent = answered;
+}
+
+function filterQuestions(type, btn) {
+    currentFilter = type;
+    document.querySelectorAll('.filter-btns button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.question-card').forEach(card => {
+        card.style.display = (type === 'all' || card.dataset.section === type) ? 'block' : 'none';
+    });
+}
+
+function gradeQuiz() {
+    let score = 0;
+    questions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const expBox = document.getElementById(`exp-${index}`);
+        expBox.classList.add('show');
+
+        for (let oIdx = 0; oIdx < item.opts.length; oIdx++) {
+            const lbl = document.getElementById(`lbl-${index}-${oIdx}`);
+            lbl.classList.remove('correct-ans', 'wrong-ans');
+            if (oIdx === item.ans) lbl.classList.add('correct-ans');
+        }
+
+        if (selected) {
+            if (parseInt(selected.value) === item.ans) {
+                score++;
+            } else {
+                document.getElementById(`lbl-${index}-${selected.value}`).classList.add('wrong-ans');
+            }
+        }
+    });
+
+    const resultBox = document.getElementById('result-box');
+    resultBox.style.display = 'block';
+    document.getElementById('score-display').textContent = `${score} / ${questions.length}`;
+    const msg = document.getElementById('score-msg');
+    if (score >= 90) msg.textContent = "ممتاز جداً! أنت جاهز تماماً للامتحان العملي.";
+    else if (score >= 70) msg.textContent = "جيد جداً! راجع الأسئلة التي أخطأت فيها مع الشرح.";
+    else msg.textContent = "تحتاج إلى المزيد من التدريب، ركز على الشروحات أسفل كل سؤال.";
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetQuiz() {
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('.option-label').forEach(l => l.classList.remove('correct-ans', 'wrong-ans'));
+    document.querySelectorAll('.explanation').forEach(e => e.classList.remove('show'));
+    document.getElementById('result-box').style.display = 'none';
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
